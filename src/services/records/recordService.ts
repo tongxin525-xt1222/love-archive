@@ -1,5 +1,7 @@
 import { supabase } from '@/api/supabase'
+import { appConfig } from '@/config/app'
 import { ServiceError, toServiceError } from '@/services/common/serviceError'
+import { calculateRelationshipDay } from '@/utils/relationshipDay'
 import type { Database } from '@/types/database'
 import type {
   AdjacentRecord,
@@ -17,7 +19,7 @@ type RecordRow = Database['public']['Tables']['day_records']['Row']
 const mapRecord = (row: RecordRow): DayRecord => ({
   id: row.id,
   recordDate: row.record_date,
-  relationshipDay: row.relationship_day,
+  relationshipDay: calculateRelationshipDay(appConfig.relationshipStartDate, row.record_date),
   title: row.title,
   content: row.content,
   weather: row.weather,
@@ -104,12 +106,15 @@ export const getRecordByDate = async (date: string): Promise<DayRecordSummary | 
   return (await hydrateRecords([data]))[0] ?? null
 }
 
-const toAdjacent = (row: Pick<RecordRow, 'id' | 'record_date' | 'relationship_day' | 'title'> | null): AdjacentRecord | null => row ? ({
-  id: row.id, recordDate: row.record_date, relationshipDay: row.relationship_day, title: row.title,
+const toAdjacent = (row: Pick<RecordRow, 'id' | 'record_date' | 'title'> | null): AdjacentRecord | null => row ? ({
+  id: row.id,
+  recordDate: row.record_date,
+  relationshipDay: calculateRelationshipDay(appConfig.relationshipStartDate, row.record_date),
+  title: row.title,
 }) : null
 
 export const getAdjacentRecords = async (recordDate: string): Promise<AdjacentRecords> => {
-  const fields = 'id, record_date, relationship_day, title' as const
+  const fields = 'id, record_date, title' as const
   const [previousResult, nextResult] = await Promise.all([
     supabase.from('day_records').select(fields).lt('record_date', recordDate).order('record_date', { ascending: false }).limit(1).maybeSingle(),
     supabase.from('day_records').select(fields).gt('record_date', recordDate).order('record_date', { ascending: true }).limit(1).maybeSingle(),

@@ -1,8 +1,10 @@
 import { supabase } from '@/api/supabase'
+import { appConfig } from '@/config/app'
 import { toServiceError, ServiceError } from '@/services/common/serviceError'
 import { buildStoragePath } from './mediaValidation'
 import { createSignedMediaUrls, deleteStorageFiles, uploadMediaFile } from '@/services/storage/storageService'
 import type { HomeMediaItem, MediaItem, MediaItemRow, MediaItemViewModel, MediaMetadata, MediaType, UploadFailure, UploadResult } from '@/types/media'
+import { calculateRelationshipDay } from '@/utils/relationshipDay'
 
 const map=(r:MediaItemRow):MediaItem=>({id:r.id,recordId:r.record_id,mediaType:r.media_type,storagePath:r.storage_path,fileName:r.file_name,mimeType:r.mime_type,fileSize:r.file_size,width:r.width,height:r.height,duration:r.duration,sortOrder:r.sort_order,uploadedBy:r.uploaded_by,createdAt:r.created_at})
 export const getMediaItemsByRecordId=async(recordId:string):Promise<MediaItem[]>=>{const{data,error}=await supabase.from('media_items').select('*').eq('record_id',recordId).order('sort_order');if(error)throw toServiceError(error);return(data??[]).map(map)}
@@ -10,7 +12,7 @@ export const getMediaViewModels=async(recordId:string):Promise<MediaItemViewMode
 export const getRecentHomeMedia = async (limit = 24): Promise<HomeMediaItem[]> => {
   const records = await supabase
     .from('day_records')
-    .select('id, record_date, relationship_day, title')
+    .select('id, record_date, title')
     .order('record_date', { ascending: false })
     .limit(limit)
   if (records.error) throw toServiceError(records.error)
@@ -35,7 +37,7 @@ export const getRecentHomeMedia = async (limit = 24): Promise<HomeMediaItem[]> =
       signedUrl: urls.get(item.storagePath) ?? null,
       urlError: !urls.has(item.storagePath),
       recordDate: record.record_date,
-      relationshipDay: record.relationship_day,
+      relationshipDay: calculateRelationshipDay(appConfig.relationshipStartDate, record.record_date),
       recordTitle: record.title,
     }]
   }).sort((left, right) => right.recordDate.localeCompare(left.recordDate) || left.sortOrder - right.sortOrder)

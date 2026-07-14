@@ -8,23 +8,23 @@ import {
 } from './relationshipDay'
 
 describe('calculateRelationshipDay', () => {
-  it('把开始日期计为第 1 天', () => {
-    expect(calculateRelationshipDay('2026-05-25', '2026-05-25')).toBe(1)
+  it('把开始日期计为 Day 0', () => {
+    expect(calculateRelationshipDay('2026-05-25', '2026-05-25')).toBe(0)
   })
 
-  it('第二天为 Day 2', () => {
-    expect(calculateRelationshipDay('2026-05-25', '2026-05-26')).toBe(2)
+  it('第二天为 Day 1', () => {
+    expect(calculateRelationshipDay('2026-05-25', '2026-05-26')).toBe(1)
   })
 
   it('跨月计算且不受浏览器时区影响', () => {
-    expect(calculateRelationshipDay('2026-05-25', '2026-07-15')).toBe(52)
-    expect(calculateRelationshipDay('2026-05-25', '2026-07-16')).toBe(53)
+    expect(calculateRelationshipDay('2026-05-25', '2026-07-15')).toBe(51)
+    expect(calculateRelationshipDay('2026-05-25', '2026-07-16')).toBe(52)
   })
 
-  it('日历只在 2026-07-15 标记 Day 52', () => {
+  it('日历只在 2026-07-16 标记 Day 52', () => {
     const cells = buildCalendarCells(getMonthCalendarRange(2026, 7), '2026-07-15', '2026-05-25')
-    expect(cells.find(cell => cell.date === '2026-07-15')).toMatchObject({ isToday: true, isDay52: true })
-    expect(cells.find(cell => cell.date === '2026-07-16')).toMatchObject({ isDay52: false })
+    expect(cells.find(cell => cell.date === '2026-07-15')).toMatchObject({ isToday: true, isDay52: false })
+    expect(cells.find(cell => cell.date === '2026-07-16')).toMatchObject({ isDay52: true })
   })
 
   it('拒绝不存在的日期', () => {
@@ -32,8 +32,8 @@ describe('calculateRelationshipDay', () => {
   })
 
   it('正确跨年并处理闰年二月', () => {
-    expect(calculateRelationshipDay('2023-12-31', '2024-01-01')).toBe(2)
-    expect(calculateRelationshipDay('2024-02-28', '2024-03-01')).toBe(3)
+    expect(calculateRelationshipDay('2023-12-31', '2024-01-01')).toBe(1)
+    expect(calculateRelationshipDay('2024-02-28', '2024-03-01')).toBe(2)
     expect(getMonthCalendarRange(2024, 2).monthEnd).toBe('2024-02-29')
   })
 

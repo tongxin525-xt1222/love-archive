@@ -41,9 +41,9 @@ describe('recordService', () => {
     expect(records[0]?.imageCount).toBe(1)
   })
 
-  it('查询单条详情', async () => {
+  it('按日期修正数据库中的旧 Day 数并查询单条详情', async () => {
     mockDetailQueries()
-    await expect(getRecordById('record-1')).resolves.toMatchObject({ id: 'record-1', relationshipDay: 1 })
+    await expect(getRecordById('record-1')).resolves.toMatchObject({ id: 'record-1', relationshipDay: 0 })
   })
 
   it('通过 RPC 创建记录成功', async () => {

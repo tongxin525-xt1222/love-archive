@@ -6,30 +6,30 @@
 ## 1. 日期统一结果
 
 - 正式恋爱开始日期已统一为 `2026-05-25`。
-- 系统计算仍采用“开始当天为 Day 1”的产品规则。
-- 用户录入 5 月 25 日晚上的记录时，可以把标题写成“Day 0 · 故事开始的晚上”；这只是纪念文案，不改变数据库和首页计数。
-- `2026-05-25` 是 Day 1。
-- `2026-07-15` 是 Day 52。
-- `2026-07-16` 是 Day 53。
+- 系统统一采用“开始当天为 Day 0”的产品规则。
+- `2026-05-25` 是 Day 0。
+- `2026-05-26` 是 Day 1。
+- `2026-07-15` 是 Day 51。
+- `2026-07-16` 是 Day 52。
 - Version 0.52 仍是永久纪念版本号，不随日期改变。
 - `.env`、`.env.example`、README、测试和 GitHub Actions 配置已更新。
 - `002_records_features.sql` 仍保留历史默认值 `2026-05-24`，因为已执行的历史迁移不能修改；004 会在新项目和现有项目中覆盖它。
-- 日期测试覆盖 Day 1、Day 2、Day 52、Day 53，以及日历只在 `2026-07-15` 标记 Day 52。
+- 日期测试覆盖 Day 0、Day 1、跨月跨年和时区边界，以及日历只在 `2026-07-16` 标记 Day 52。
 
-## 2. 004 migration
+## 2. 004 / 005 migrations
 
 文件：[`supabase/migrations/004_deployment_fixes.sql`](supabase/migrations/004_deployment_fixes.sql)
 
 迁移内容：
 
-1. 如果数据库存在早于 `2026-05-25` 的记录，则中止并回滚，避免生成 Day 0 或负数。
+1. 如果数据库存在早于 `2026-05-25` 的记录，则中止并回滚，避免生成负数 Day。
 2. 将 `app_settings.relationship_start_date` 更新为 `2026-05-25`。
 3. 重新计算已有记录的 `relationship_day`。
 4. 让 Storage 校验函数同时识别上传预检的 `metadata.contentLength` 和上传完成后的 `metadata.size`。
 5. 重新确认 `love-media` 是 private Bucket，并保留 200 MB 与 MIME 白名单。
 6. 重建四条 Storage Policy，继续要求 authenticated、双人白名单、对象 owner、严格 UUID 路径、MIME 与大小校验。
 
-当前环境没有数据库管理员凭据或 Supabase CLI，因此没有自动执行 SQL。请在 Supabase Dashboard → SQL Editor 中打开并完整执行 004 文件。执行前可先检查：
+005 会把 `relationship_day` 约束改为允许 Day 0、更新日期 RPC，并校正已有记录。当前环境没有数据库管理员凭据或 Supabase CLI，因此没有自动执行 SQL。请在 Supabase Dashboard → SQL Editor 中依次完整执行 004 和 005 文件。执行前可先检查：
 
 ```sql
 select record_date, relationship_day, title

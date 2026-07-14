@@ -5,8 +5,8 @@ import type { HomeMediaItem } from '@/types/media'
 import type { CalendarCell, DayRecordSummary } from '@/types/records'
 
 const cells: CalendarCell[] = [{ date: '2026-05-25', dayNumber: 25, isCurrentMonth: true, isToday: false, isRelationshipStart: true, isDay52: false }]
-const record: DayRecordSummary = { id: 'r1', recordDate: '2026-05-25', relationshipDay: 1, title: '开始', content: '', weather: null, location: null, createdBy: 'u', createdAt: '', updatedAt: '', tags: [], imageCount: 0, videoCount: 0 }
-const media: HomeMediaItem = { id: 'm1', recordId: 'r1', mediaType: 'image', storagePath: 'r1/a.jpg', fileName: 'a.jpg', mimeType: 'image/jpeg', fileSize: 10, width: 100, height: 100, duration: null, sortOrder: 0, uploadedBy: 'u', createdAt: '', signedUrl: 'https://example.test/a.jpg', urlError: false, recordDate: record.recordDate, relationshipDay: 1, recordTitle: record.title }
+const record: DayRecordSummary = { id: 'r1', recordDate: '2026-05-25', relationshipDay: 0, title: '开始', content: '', weather: null, location: null, createdBy: 'u', createdAt: '', updatedAt: '', tags: [], imageCount: 0, videoCount: 0 }
+const media: HomeMediaItem = { id: 'm1', recordId: 'r1', mediaType: 'image', storagePath: 'r1/a.jpg', fileName: 'a.jpg', mimeType: 'image/jpeg', fileSize: 10, width: 100, height: 100, duration: null, sortOrder: 0, uploadedBy: 'u', createdAt: '', signedUrl: 'https://example.test/a.jpg', urlError: false, recordDate: record.recordDate, relationshipDay: 0, recordTitle: record.title }
 
 beforeEach(() => { vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn() }))) })
 

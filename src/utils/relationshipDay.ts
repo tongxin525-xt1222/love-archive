@@ -40,8 +40,8 @@ export const addLocalDays = (date: string, amount: number): string => fromDayNum
 export const isSameLocalDate = (left: string, right: string): boolean => left === right
 
 export const calculateRelationshipDay = (startDate: string, recordDate: string): number => {
-  const result = toDayNumber(recordDate) - toDayNumber(startDate) + 1
-  if (result < 1) throw new Error('记录日期不能早于恋爱开始日期。')
+  const result = toDayNumber(recordDate) - toDayNumber(startDate)
+  if (result < 0) throw new Error('记录日期不能早于恋爱开始日期。')
   return result
 }
 
@@ -77,6 +77,6 @@ export const buildCalendarCells = (
     isCurrentMonth: date.slice(0, 7) === range.monthKey,
     isToday: date === today,
     isRelationshipStart: date === relationshipStartDate,
-    isDay52: date === addLocalDays(relationshipStartDate, 51),
+    isDay52: date === addLocalDays(relationshipStartDate, 52),
   }
 })

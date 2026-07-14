@@ -39,7 +39,7 @@ VITE_RELATIONSHIP_START_DATE=2026-05-25
 VITE_APP_TIMEZONE=Asia/Shanghai
 ```
 
-恋爱开始日期使用 `YYYY-MM-DD`，修改 `VITE_RELATIONSHIP_START_DATE` 后重启开发服务器。日期计算把开始当天算作 Day 1，并以纯日历日期运算，避免 UTC 导致偏移。
+恋爱开始日期使用 `YYYY-MM-DD`，修改 `VITE_RELATIONSHIP_START_DATE` 后重启开发服务器。日期计算把开始当天算作 Day 0，次日为 Day 1，并以纯日历日期运算，避免 UTC 导致偏移。
 
 本地质量检查：
 
@@ -53,13 +53,13 @@ npm run build
 ## Supabase 创建与初始化
 
 1. 在 Supabase 创建项目，保存 Project URL 和 anon/public key。
-2. 打开 SQL Editor，依次完整执行 `001_initial_security.sql`、`002_records_features.sql`、[`supabase/migrations/003_media_features.sql`](supabase/migrations/003_media_features.sql) 与 [`supabase/migrations/004_deployment_fixes.sql`](supabase/migrations/004_deployment_fixes.sql)。
+2. 打开 SQL Editor，依次完整执行 `001_initial_security.sql`、`002_records_features.sql`、[`supabase/migrations/003_media_features.sql`](supabase/migrations/003_media_features.sql)、[`supabase/migrations/004_deployment_fixes.sql`](supabase/migrations/004_deployment_fixes.sql) 与 [`supabase/migrations/005_day_zero_convention.sql`](supabase/migrations/005_day_zero_convention.sql)。
 3. 到 Storage 确认存在 `love-media`，并确认 Public 为关闭。SQL 已创建/修正该私有 Bucket。
 4. 到 Authentication > Providers > Email，启用 Email Provider 与 Email OTP。
 5. 本项目请求 OTP 时设置了 `shouldCreateUser: false`，不会开放网页注册。因此先在 Authentication > Users 中由管理员创建两位 Auth 用户。
 6. 在 SQL Editor 查询两位用户 UUID，然后参照 [`supabase/seed.example.sql`](supabase/seed.example.sql) 写入白名单。真实 UUID 与邮箱只在 Supabase 控制台执行，不要保存到仓库。
 
-第四个迁移会把 `app_settings` 中的正式恋爱开始日期统一为 `2026-05-25`，并同步修正已有记录的 Day 数。前端环境变量必须保持一致：
+第四个迁移会把 `app_settings` 中的正式恋爱开始日期统一为 `2026-05-25`；第五个迁移会把开始日设为 Day 0，并同步修正已有记录的 Day 数。前端环境变量必须保持一致：
 
 ```sql
 update public.app_settings

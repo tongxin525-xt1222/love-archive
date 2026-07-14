@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 import MobileDayPreviewDrawer from './MobileDayPreviewDrawer.vue'
 import type { DayRecordSummary } from '@/types/records'
 
-const record: DayRecordSummary = { id: 'r1', recordDate: '2026-05-25', relationshipDay: 1, title: '开始', content: '第一天', weather: null, location: null, createdBy: 'u', createdAt: '', updatedAt: '', tags: [], imageCount: 1, videoCount: 0 }
+const record: DayRecordSummary = { id: 'r1', recordDate: '2026-05-25', relationshipDay: 0, title: '开始', content: '故事开始的晚上', weather: null, location: null, createdBy: 'u', createdAt: '', updatedAt: '', tags: [], imageCount: 1, videoCount: 0 }
 const options = {
   props: { record, mediaUrls: ['https://example.test/a.jpg'] },
   attachTo: document.body,
@@ -19,7 +19,7 @@ describe('MobileDayPreviewDrawer', () => {
     const wrapper = mount(MobileDayPreviewDrawer, options)
     await wrapper.vm.$nextTick()
     expect(document.body.style.overflow).toBe('hidden')
-    expect(wrapper.get('[role="dialog"]').text()).toContain('Day 1')
+    expect(wrapper.get('[role="dialog"]').text()).toContain('Day 0')
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
     expect(wrapper.emitted('close')).toHaveLength(1)
     wrapper.unmount()
