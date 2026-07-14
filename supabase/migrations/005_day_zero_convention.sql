@@ -1,6 +1,14 @@
 -- Love Archive: 2026-05-25 is Day 0, so 2026-07-16 is Day 52.
--- Safe to run after 001-004. This migration does not alter RLS or Storage policies.
+-- Safe to run after 001-003, whether or not 004 has already run.
+-- This migration does not alter RLS or Storage policies.
 begin;
+
+insert into public.app_settings (singleton, relationship_start_date, timezone, updated_at)
+values (true, date '2026-05-25', 'Asia/Shanghai', now())
+on conflict (singleton) do update
+set relationship_start_date = excluded.relationship_start_date,
+    timezone = excluded.timezone,
+    updated_at = now();
 
 do $$
 begin
