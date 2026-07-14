@@ -118,28 +118,21 @@ order by policyname;
 - 已在 `outputs/love-archive` 执行 `git init`。
 - 当前分支已统一为 `main`。
 - `.env` 已确认被忽略。
-- 本地安全文件将在本阶段以 `feat: release love archive version 0.52` 提交。
+- 本地安全文件已以 `feat: release love archive version 0.52` 提交，提交为 `4b0fdff`。
 
 ## 7. GitHub 仓库地址
 
-本机未安装 GitHub CLI，无法自动创建远程仓库或推送。仓库地址待用户创建后确定：
+GitHub 仓库已创建并成功推送：
 
 ```text
-https://github.com/<你的GitHub用户名>/love-archive
+https://github.com/tongxin525-xt1222/love-archive
 ```
 
-请在 GitHub 网页创建名为 `love-archive` 的空 private 仓库，不要初始化 README、`.gitignore` 或 License。随后在项目目录执行：
-
-```powershell
-git remote add origin https://github.com/<你的GitHub用户名>/love-archive.git
-git push -u origin main
-```
-
-如果 GitHub 使用浏览器凭据管理器，首次 push 时按提示登录即可。
+本地 `main` 已跟踪 `origin/main`。本机仍未安装 GitHub CLI，因此仓库设置、Actions Variables/Secrets 和 Pages Source 需要在网页中配置。
 
 ## 8. GitHub Variables/Secrets 状态
 
-尚未配置，因为没有远程仓库和 GitHub CLI。
+尚未配置，因为本机没有 GitHub CLI；请在仓库网页中配置。
 
 创建仓库后进入 Repository → Settings → Secrets and variables → Actions：
 
@@ -162,7 +155,7 @@ Secrets：
 
 ## 9. GitHub Actions 结果
 
-本地与生产 base 构建均通过，但远程 Actions 尚未运行。推送 `main` 后，`.github/workflows/deploy-pages.yml` 会依次执行：
+本地与生产 base 构建均通过。首次推送已经触发远程 Actions，但由于 Variables/Secret 尚未配置，第一次运行可能失败；配置完成后需要手动重新运行。工作流会依次执行：
 
 1. `npm ci`
 2. Type check
@@ -179,7 +172,7 @@ Secrets：
 当前尚未生成。预期地址：
 
 ```text
-https://<你的GitHub用户名>.github.io/love-archive/
+https://tongxin525-xt1222.github.io/love-archive/
 ```
 
 推送后进入 Repository → Settings → Pages → Build and deployment → Source，选择 **GitHub Actions**。
@@ -187,7 +180,7 @@ https://<你的GitHub用户名>.github.io/love-archive/
 Hash Router 页面形如：
 
 ```text
-https://<你的GitHub用户名>.github.io/love-archive/#/home
+https://tongxin525-xt1222.github.io/love-archive/#/home
 ```
 
 因为服务器只需要返回根 `index.html`，Hash 子页面刷新不会产生服务器端 404。
@@ -199,14 +192,14 @@ https://<你的GitHub用户名>.github.io/love-archive/#/home
 Site URL：
 
 ```text
-https://<你的GitHub用户名>.github.io/love-archive/
+https://tongxin525-xt1222.github.io/love-archive/
 ```
 
 Redirect URLs：
 
 ```text
 http://localhost:5173/**
-https://<你的GitHub用户名>.github.io/love-archive/**
+https://tongxin525-xt1222.github.io/love-archive/**
 ```
 
 即使网站使用数字邮箱 OTP，而不是 Magic Link，也应设置正确的正式 Site URL。
@@ -217,13 +210,11 @@ https://<你的GitHub用户名>.github.io/love-archive/**
 
 1. 在 Supabase SQL Editor 检查是否存在 `2026-05-25` 之前的记录。
 2. 完整执行 `004_deployment_fixes.sql`，再运行报告第 2 节的验证查询。
-3. 在 GitHub 网页创建空的 private `love-archive` 仓库。
-4. 添加 remote 并推送 `main`。
-5. 配置四个 GitHub Variables 和一个 Secret。
-6. 将 Pages Source 设置为 GitHub Actions。
-7. 重新运行 Deploy Love Archive to GitHub Pages workflow。
-8. 确认正式 Pages URL 后配置 Supabase Site URL 和 Redirect URLs。
-9. 完成第 13 节真实验收。
+3. 配置四个 GitHub Variables 和一个 Secret。
+4. 将 Pages Source 设置为 GitHub Actions。
+5. 重新运行 Deploy Love Archive to GitHub Pages workflow。
+6. 确认正式 Pages URL 后配置 Supabase Site URL 和 Redirect URLs。
+7. 完成第 13 节真实验收。
 
 在 004 未执行、Actions 未成功、正式站未完成真实上传前，不能宣称正式上线完成。
 
