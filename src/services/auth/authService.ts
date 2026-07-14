@@ -3,10 +3,12 @@ import { supabase } from '@/api/supabase'
 import type { AllowedUser } from '@/types/auth'
 
 export const sendEmailOtp = async (email: string): Promise<void> => {
+  const emailRedirectTo = new URL(import.meta.env.BASE_URL, window.location.origin).toString()
   const { error } = await supabase.auth.signInWithOtp({
     email,
     options: {
       shouldCreateUser: false,
+      emailRedirectTo,
     },
   })
   if (error) throw error
