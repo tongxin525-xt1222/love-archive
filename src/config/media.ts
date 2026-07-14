@@ -1,0 +1,13 @@
+export const IMAGE_MAX_SIZE = 15 * 1024 * 1024
+export const VIDEO_MAX_SIZE = 200 * 1024 * 1024
+export const TOTAL_MAX_SIZE = 500 * 1024 * 1024
+export const MAX_FILE_COUNT = 30
+export const MAX_VIDEO_COUNT = 10
+export const UPLOAD_CONCURRENCY = 3
+export const SUPPORTED_IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'] as const
+export const SUPPORTED_VIDEO_EXTENSIONS = ['mp4', 'mov', 'webm'] as const
+export const SUPPORTED_IMAGE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'] as const
+export const SUPPORTED_VIDEO_MIME_TYPES = ['video/mp4', 'video/quicktime', 'video/webm'] as const
+export const SIGNED_URL_TTL_SECONDS = 15 * 60
+export const SIGNED_URL_CACHE_SECONDS = 13 * 60
+export const MEDIA_ACCEPT = '.jpg,.jpeg,.png,.webp,.mp4,.mov,.webm,image/jpeg,image/png,image/webp,video/mp4,video/quicktime,video/webm'
