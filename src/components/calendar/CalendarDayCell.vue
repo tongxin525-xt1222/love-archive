@@ -50,14 +50,10 @@ const activate = (): void => emit('activate', props.cell, props.record)
       >始</span>
       <span
         v-else-if="cell.isDay52"
-        class="rounded-full border border-gold/35 px-0.5 text-[8px] text-gold sm:px-1 sm:text-[10px]"
+        class="rounded-full border border-accent/30 bg-accent/5 px-1 text-[8px] text-accent sm:px-1.5 sm:text-[10px]"
       ><span
-        class="sm:hidden"
         aria-hidden="true"
-      >◇</span><span class="sr-only">Day 52</span><span
-        class="hidden sm:inline"
-        aria-hidden="true"
-      >Day 52</span></span>
+      >♥</span><span class="sr-only">Day 52</span><span class="ml-1 hidden sm:inline" aria-hidden="true">Day 52</span></span>
     </span>
     <span
       v-if="record"

@@ -25,13 +25,13 @@ onMounted(()=>document.addEventListener('visibilitychange',visibility));onBefore
     @touchend.passive="paused=false"
   >
     <div class="mx-auto mb-8 max-w-content px-5 sm:px-8">
-      <p class="text-xs uppercase tracking-[0.26em] text-gold">
-        Our Film
+      <p class="qixi-section-rule">
+        Qixi Film Archive
       </p><h2
         id="film-title"
         class="mt-2 text-3xl font-semibold text-text sm:text-4xl"
       >
-        散落在时间里的画面
+        红线串起的每一帧
       </h2>
     </div>
     <div
@@ -65,10 +65,11 @@ onMounted(()=>document.addEventListener('visibilitychange',visibility));onBefore
           <RouterLink
             v-for="(item,index) in display(row)"
             :key="`${rowIndex}-${item.id}-${index}`"
-            class="group block w-56 shrink-0 rounded-[1.25rem] border border-white/80 bg-surface p-2 shadow-card sm:w-72"
+            class="qixi-film-card group block w-56 shrink-0 rounded-[1.25rem] border border-white/80 bg-surface p-2 shadow-card sm:w-72"
             :to="`/records/${item.recordId}`"
             :aria-label="`查看 ${item.recordDate} Day ${item.relationshipDay} 的记录`"
           >
+            <span class="qixi-film-heart" aria-hidden="true">♥</span>
             <div class="relative aspect-[4/3] overflow-hidden rounded-[.9rem] bg-accent-soft/20">
               <img
                 v-if="canShowImage(item)"
@@ -112,3 +113,9 @@ onMounted(()=>document.addEventListener('visibilitychange',visibility));onBefore
     </p>
   </section>
 </template>
+
+<style scoped>
+.qixi-film-card { position: relative; border-color: rgba(181,22,50,.16); background: rgba(255,250,250,.9); transition: border-color .25s ease, transform .25s ease; }
+.qixi-film-card:hover { border-color: rgba(181,22,50,.36); }
+.qixi-film-heart { position: absolute; z-index: 2; top: .85rem; right: .85rem; display: grid; height: 1.6rem; width: 1.6rem; place-items: center; border-radius: 999px; background: rgba(255,255,255,.88); color: var(--color-accent); font-size: .65rem; box-shadow: 0 6px 18px rgba(103,20,36,.14); }
+</style>

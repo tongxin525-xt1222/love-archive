@@ -37,11 +37,11 @@ onMounted(()=>{if(!route.query.month)void router.replace({name:'home',query:{mon
       id="love-calendar"
       class="mx-auto max-w-content scroll-mt-24 px-3 py-16 sm:px-8"
     >
-      <div class="rounded-[2rem] border border-border bg-surface/65 p-3 shadow-card sm:p-7">
+      <div class="qixi-calendar-shell rounded-[2rem] border border-border bg-surface/65 p-3 shadow-card sm:p-7">
         <div class="mb-6 flex flex-wrap items-center justify-between gap-4 px-1">
           <div>
-            <p class="text-xs uppercase tracking-[0.24em] text-gold">
-              Calendar Archive
+            <p class="qixi-section-rule">
+              Qixi Calendar Archive
             </p><h2 class="mt-2 text-2xl font-semibold text-text sm:text-3xl">
               {{ monthTitle }}
             </h2>
@@ -103,4 +103,4 @@ onMounted(()=>{if(!route.query.month)void router.replace({name:'home',query:{mon
     <FutureVersions />
   </div>
 </template>
-<style scoped>.calendar-action{display:inline-grid;min-height:2.75rem;min-width:2.75rem;place-items:center;border:1px solid var(--color-border);border-radius:999px;color:var(--color-text-secondary);font-size:.875rem;background:rgba(255,255,255,.42)}</style>
+<style scoped>.calendar-action{position:relative;display:inline-grid;min-height:2.75rem;min-width:2.75rem;place-items:center;border:1px solid var(--color-border);border-radius:999px;color:var(--color-text-secondary);font-size:.875rem;background:rgba(255,255,255,.58);transition:border-color .2s,color .2s,background .2s}.calendar-action:hover{border-color:rgba(181,22,50,.3);background:rgba(181,22,50,.06);color:var(--color-accent)}</style>

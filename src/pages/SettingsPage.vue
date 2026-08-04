@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
-import { APP_ENGLISH_TITLE, INITIAL_VERSION } from '@/config/content'
+import { APP_ENGLISH_TITLE, INITIAL_VERSION, QIXI_DATE, QIXI_EDITION } from '@/config/content'
 import { useAuthStore } from '@/stores/auth'
 import { useUiStore } from '@/stores/ui'
 
@@ -84,15 +84,20 @@ const signOut=async()=>{await auth.signOut();await router.replace({name:'login'}
         </div>
       </section>
       <section class="settings-card text-center">
+        <div class="qixi-brand-heart mx-auto mb-5 text-sm" aria-hidden="true">
+          ♥
+        </div>
         <p class="text-xs uppercase tracking-[0.22em] text-gold">
           {{ APP_ENGLISH_TITLE }}
         </p><p class="mt-3 text-2xl font-semibold text-text">
           Version {{ INITIAL_VERSION }}
         </p><p class="mt-3 text-secondary">
           这里只保存属于我们的故事。
+        </p><p class="mt-4 text-xs tracking-[0.14em] text-accent">
+          {{ QIXI_EDITION }} · {{ QIXI_DATE }}
         </p>
       </section>
     </div>
   </section>
 </template>
-<style scoped>.settings-card{border:1px solid var(--color-border);border-radius:var(--radius-lg);background:rgba(255,250,245,.72);padding:1.5rem;box-shadow:var(--shadow-card)}.settings-title{font-size:1.25rem;font-weight:600}.setting-label,small{display:block;font-size:.75rem;color:var(--color-text-secondary)}.setting-row{display:flex;min-height:4.5rem;align-items:center;justify-content:space-between;gap:1rem}.setting-row strong{display:block;font-size:.95rem;font-weight:500}.setting-row input{height:1.25rem;width:1.25rem;accent-color:var(--color-accent)}</style>
+<style scoped>.settings-card{border:1px solid var(--color-border);border-radius:var(--radius-lg);background:rgba(255,250,250,.78);padding:1.5rem;box-shadow:var(--shadow-card)}.settings-title{font-size:1.25rem;font-weight:600}.setting-label,small{display:block;font-size:.75rem;color:var(--color-text-secondary)}.setting-row{display:flex;min-height:4.5rem;align-items:center;justify-content:space-between;gap:1rem}.setting-row strong{display:block;font-size:.95rem;font-weight:500}.setting-row input{height:1.25rem;width:1.25rem;accent-color:var(--color-accent)}</style>

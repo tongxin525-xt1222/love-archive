@@ -52,8 +52,8 @@ describe('WelcomeIntro', () => {
     useUiStore().systemReduceMotion = true
     wrapper = mountIntro()
     await wrapper.vm.$nextTick()
-    expect(wrapper.text()).toContain('给笑笑的一份礼物')
-    expect(wrapper.text()).toContain('欢迎进入我们的故事')
+    expect(wrapper.text()).toContain('给笑笑的一颗真心')
+    expect(wrapper.text()).toContain('欢迎回到我们的故事')
     expect(wrapper.text()).toContain('开始阅读')
   })
 })

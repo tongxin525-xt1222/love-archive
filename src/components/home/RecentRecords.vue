@@ -5,8 +5,8 @@ defineProps<{records:DayRecordSummary[]}>()
 </script>
 <template>
   <section class="mx-auto max-w-content px-5 py-16 sm:px-8">
-    <p class="text-xs uppercase tracking-[0.26em] text-gold">
-      Recently
+    <p class="qixi-section-rule">
+      Recently in Love
     </p><h2 class="mt-2 text-3xl font-semibold text-text">
       最近的我们
     </h2><div
@@ -16,7 +16,7 @@ defineProps<{records:DayRecordSummary[]}>()
       <RouterLink
         v-for="record in records"
         :key="record.id"
-        class="group rounded-[1.5rem] border border-border bg-surface/70 p-6 shadow-card transition hover:-translate-y-1"
+        class="qixi-card group rounded-[1.5rem] border border-border bg-surface/70 p-6 shadow-card transition hover:-translate-y-1"
         :to="`/records/${record.id}`"
       >
         <p class="text-xs tracking-[0.15em] text-gold">

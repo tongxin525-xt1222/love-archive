@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { APP_ENGLISH_TITLE, APP_TITLE } from '@/config/content'
+import { APP_TITLE, QIXI_EDITION } from '@/config/content'
 import { useAuthStore } from '@/stores/auth'
 import { useUiStore } from '@/stores/ui'
 
@@ -42,7 +42,7 @@ onBeforeUnmount(() => { document.removeEventListener('keydown', keydown); docume
         class="flex items-center gap-3"
         to="/home"
       >
-        <span class="grid h-9 w-9 place-items-center rounded-full border border-accent-soft text-xs text-accent">LA</span><span><span class="block text-sm font-semibold text-text">{{ APP_TITLE }}</span><span class="block text-[10px] uppercase tracking-[0.2em] text-secondary">{{ APP_ENGLISH_TITLE }}</span></span>
+        <span class="qixi-brand-heart" aria-hidden="true">♥</span><span><span class="block text-sm font-semibold text-text">{{ APP_TITLE }}</span><span class="block text-[10px] uppercase tracking-[0.18em] text-accent">{{ QIXI_EDITION }}</span></span>
       </RouterLink>
       <nav
         class="hidden items-center gap-1 text-sm md:flex"
@@ -92,11 +92,11 @@ onBeforeUnmount(() => { document.removeEventListener('keydown', keydown); docume
         <nav
           id="mobile-navigation"
           ref="menu"
-          class="safe-page ml-auto flex h-full w-[min(84vw,22rem)] flex-col bg-surface p-6 shadow-overlay"
+          class="safe-page ml-auto flex h-full w-[min(84vw,22rem)] flex-col border-l border-accent/10 bg-surface p-6 shadow-overlay"
           aria-label="移动导航"
         >
           <div class="mb-8 flex items-center justify-between">
-            <span class="font-semibold">{{ nickname() }}的档案馆</span><button
+            <span class="font-semibold text-accent">♥ {{ nickname() }}的档案馆</span><button
               class="min-h-11 min-w-11"
               type="button"
               aria-label="关闭菜单"

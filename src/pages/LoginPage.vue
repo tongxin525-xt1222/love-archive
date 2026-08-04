@@ -3,6 +3,7 @@ import { onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import LoginForm from '@/components/auth/LoginForm.vue'
 import OtpVerifyForm from '@/components/auth/OtpVerifyForm.vue'
+import { QIXI_DATE, QIXI_EDITION } from '@/config/content'
 import { useAuthStore } from '@/stores/auth'
 
 const authStore = useAuthStore()
@@ -44,9 +45,11 @@ const back = (): void => {
   <main class="safe-page grid min-h-screen place-items-center px-5 py-12">
     <section class="w-full max-w-md">
       <div class="mb-9 text-center">
-        <div class="mx-auto mb-6 h-px w-14 bg-gold/70" />
-        <p class="text-xs uppercase tracking-[0.3em] text-gold">
-          Love Archive
+        <div class="qixi-brand-heart mx-auto mb-6 text-sm" aria-hidden="true">
+          ♥
+        </div>
+        <p class="text-xs uppercase tracking-[0.24em] text-accent">
+          {{ QIXI_EDITION }} · {{ QIXI_DATE }}
         </p>
         <h1 class="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
           笑笑和菜卷
@@ -56,7 +59,7 @@ const back = (): void => {
         </p>
       </div>
 
-      <div class="rounded-[2rem] border border-white/70 bg-white/65 p-6 shadow-soft backdrop-blur sm:p-8">
+      <div class="rounded-[2rem] border border-accent/15 bg-white/72 p-6 shadow-soft backdrop-blur sm:p-8">
         <div
           v-if="authStore.error || notice"
           class="mb-5 space-y-2"
@@ -91,7 +94,7 @@ const back = (): void => {
         />
       </div>
       <p class="mt-6 text-center text-xs text-muted">
-        Version 0.52 · Private by design
+        ♥ Version 0.52 · Private by design
       </p>
     </section>
   </main>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { INTRO_LINES } from '@/config/content'
+import { INTRO_LINES, QIXI_DATE, QIXI_EDITION } from '@/config/content'
 import { useUiStore } from '@/stores/ui'
 
 const ui = useUiStore()
@@ -23,7 +23,7 @@ onBeforeUnmount(() => { timers.forEach(window.clearTimeout); document.removeEven
 <template>
   <Teleport to="body">
     <section
-      class="intro-layer fixed inset-0 z-[80] grid min-h-screen place-items-center bg-page px-6 text-center"
+      class="intro-layer qixi-intro fixed inset-0 z-[80] grid min-h-screen place-items-center bg-page px-6 text-center"
       role="dialog"
       aria-modal="true"
       aria-label="欢迎进入恋爱档案馆"
@@ -36,7 +36,12 @@ onBeforeUnmount(() => { timers.forEach(window.clearTimeout); document.removeEven
         跳过
       </button>
       <div class="max-w-lg">
-        <div class="mx-auto mb-8 h-px w-12 bg-gold" />
+        <div class="qixi-heart-seal mx-auto" aria-hidden="true">
+          ♥
+        </div>
+        <p class="mt-7 text-[10px] uppercase tracking-[0.3em] text-gold">
+          {{ QIXI_EDITION }} · {{ QIXI_DATE }}
+        </p>
         <p
           v-for="(line, index) in INTRO_LINES"
           v-show="stage > index || effectiveReduceMotion"
@@ -48,7 +53,7 @@ onBeforeUnmount(() => { timers.forEach(window.clearTimeout); document.removeEven
         </p>
         <button
           v-if="complete"
-          class="mt-10 min-h-12 rounded-full bg-text px-8 text-sm text-page shadow-card"
+          class="mt-10 min-h-12 rounded-full bg-accent px-8 text-sm text-white shadow-card"
           type="button"
           autofocus
           @click="finish"
@@ -59,3 +64,11 @@ onBeforeUnmount(() => { timers.forEach(window.clearTimeout); document.removeEven
     </section>
   </Teleport>
 </template>
+
+<style scoped>
+.qixi-intro { background: radial-gradient(circle at 50% 38%, rgba(181,22,50,.12), transparent 20rem), var(--color-page); }
+.qixi-intro::before, .qixi-intro::after { position: absolute; color: rgba(181,22,50,.035); content: "♥"; font-size: min(42vw, 28rem); line-height: 1; pointer-events: none; }
+.qixi-intro::before { top: -10rem; left: -8rem; transform: rotate(-12deg); }
+.qixi-intro::after { right: -8rem; bottom: -12rem; transform: rotate(12deg); }
+.qixi-heart-seal { display: grid; height: 5.5rem; width: 5.5rem; place-items: center; border: .3rem double rgba(255,255,255,.85); border-radius: 999px; background: var(--color-accent); color: #fff; font-size: 2rem; box-shadow: 0 16px 40px rgba(181,22,50,.25); transform: rotate(-5deg); }
+</style>
